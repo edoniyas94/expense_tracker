@@ -9,6 +9,8 @@ import '../widgets/transaction_tile.dart';
 
 import '../widgets/summary_tile.dart';
 
+import 'package:firebase_auth/firebase_auth.dart';
+
 class HomeScreen extends StatelessWidget {
   final List<TransactionItem> transactions;
 
@@ -27,6 +29,18 @@ class HomeScreen extends StatelessWidget {
     }
     final balance = income - expenses;
 
+    final user = FirebaseAuth.instance.currentUser;
+    final fullName = user?.displayName ?? '';
+    final firstName = fullName.isEmpty ? 'there' : fullName.split(' ').first;
+    final letter = fullName.isEmpty ? 'U' : fullName[0].toUpperCase();
+
+    final hour = DateTime.now().hour;
+    final greeting = hour < 12
+        ? 'Good morning'
+        : hour < 18
+        ? 'Good afternoon'
+        : 'Good evening';
+
     return Scaffold(
       body: Column(
         children: [
@@ -41,16 +55,16 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Good morning',
-                            style: TextStyle(color: Colors.white70),
+                            greeting,
+                            style: const TextStyle(color: Colors.white70),
                           ),
                           Text(
-                            'Adoniyas',
-                            style: TextStyle(
+                            firstName,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
@@ -61,13 +75,9 @@ class HomeScreen extends StatelessWidget {
                       CircleAvatar(
                         radius: 20,
                         backgroundColor: Colors.white24,
-                        child: const Text(
-                          'A',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                          ),
+                        child: Text(
+                          letter,
+                          style: const TextStyle(color: Colors.white),
                         ),
                       ),
                     ],

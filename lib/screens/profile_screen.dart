@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:expense_tracker/screens/edit_profile_screen.dart';
 import 'package:flutter/material.dart';
 
