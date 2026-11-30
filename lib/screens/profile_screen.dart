@@ -9,6 +9,8 @@ import '../services/auth_service.dart';
 
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'change_password_screen.dart';
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -143,10 +145,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
 
-                  const ProfileMenuItem(
+                  ProfileMenuItem(
                     icon: Icons.lock_outline,
-                    colors: [Color(0xFF2E90FA), Color(0xFF6AB7FF)],
+                    colors: const [Color(0xFF2E90FA), Color(0xFF6AB7FF)],
                     title: 'Change password',
+                    onTap: () async {
+                      if (!AuthService().hasPassword) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'You signed in with Google, so there is no password to change',
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+                      final changed = await Navigator.push<bool>(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ChangePasswordScreen(),
+                        ),
+                      );
+                      if (changed == true && mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Password changed')),
+                        );
+                      }
+                    },
                   ),
                   ProfileMenuItem(
                     icon: Icons.logout,

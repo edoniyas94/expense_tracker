@@ -106,4 +106,30 @@ class AuthService {
       return _message(e.code);
     }
   }
+
+  // true if the user signed up with email + password (not Google)
+  bool get hasPassword =>
+      _auth.currentUser?.providerData.any((p) => p.providerId == 'password') ??
+      false;
+
+  Future<String?> changePassword({
+    required String current,
+    required String newPassword,
+  }) async {
+    try {
+      final user = _auth.currentUser!;
+      final credential = EmailAuthProvider.credential(
+        email: user.email!,
+        password: current,
+      );
+      await user.reauthenticateWithCredential(credential); // prove it is you
+      await user.updatePassword(newPassword);
+      return null;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
+        return 'Current password is incorrect';
+      }
+      return _message(e.code);
+    }
+  }
 }
