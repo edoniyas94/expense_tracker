@@ -24,7 +24,7 @@ A Flutter expense tracker with email and Google sign-in, and per-user cloud stor
 
 | Login | Home | Reports | Dark mode |
 |---|---|---|---|
-| ![Login](screenshots/login.png) | ![Home](screenshots/home.png) | ![Reports](screenshots/reports.png) | ![Dark](screenshots/dark.png) |
+| ![Login](screenshots/login.png) | ![Home](screenshots/home.png) | ![Reports](screenshots/reports.png) | ![Transaction](screenshots/transaction.png) | ![Profile](screenshots/profile.png) |
 
 ## How to run
 
