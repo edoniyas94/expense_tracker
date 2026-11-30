@@ -20,12 +20,6 @@ A Flutter expense tracker with email and Google sign-in, and per-user cloud stor
 - Cloud Firestore
 - Reusable widgets, with `StreamBuilder` for live data
 
-## Screenshots
-
-| Login | Home | Reports | Dark mode |
-|---|---|---|---|
-| ![Login](screenshots/login.png) | ![Home](screenshots/home.png) | ![Reports](screenshots/reports.png) | ![Transaction](screenshots/transaction.png) | ![Profile](screenshots/profile.png) |
-
 ## How to run
 
 This repo does not include the Firebase config files, so you connect the app to your own Firebase project:
