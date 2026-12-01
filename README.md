@@ -37,13 +37,6 @@ This repo does not include the Firebase config files, so you connect the app to 
 6. For Google sign-in on Android, add your debug SHA-1 in the Firebase project settings.
 7. Run `flutter run`.
 
-## Future improvements
-
-- Save settings (dark mode, currency) on the device
-- Undo after deleting a transaction
-- Date picker when adding a transaction
-- Apple sign-in
-
 ## Author
 
 Adoniyas Mita, Flutter developer, Addis Ababa.
